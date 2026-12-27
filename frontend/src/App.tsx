@@ -6,6 +6,7 @@ import { Login } from './pages/Login';
 import { Dashboard } from './pages/Dashboard';
 import { History } from './pages/History';
 import { Backlog } from './pages/Backlog';
+import { Stats } from './pages/Stats';
 import { Session as SessionPage } from './pages/Session';
 import { SessionSummary } from './pages/SessionSummary';
 import { Navigation } from './components/Navigation';
@@ -30,16 +31,16 @@ function App() {
   if (loading) {
     return (
       <div className="flex h-full items-center justify-center">
-        <div className="animate-spin h-8 w-8 border-t-2 border-b-2 border-purple-500 rounded-full"></div>
+        <div className="animate-spin h-8 w-8 border-t-2 border-b-2 border-amber-500 rounded-full"></div>
       </div>
     );
   }
 
   return (
     <Router>
-      <div className="min-h-screen bg-gradient-to-br from-gray-900 to-blue-900 text-white">
+      <div className="min-h-screen text-gray-100">
         {session && <Navigation />}
-        <div className="container mx-auto px-4 py-8">
+        <div className="container mx-auto px-4 pt-6 pb-24 sm:pb-8">
           <Routes>
             <Route
               path="/"
@@ -60,6 +61,10 @@ function App() {
                   <Navigate to="/" replace />
                 )
               }
+            />
+            <Route
+              path="/stats"
+              element={session ? <Stats /> : <Navigate to="/" replace />}
             />
             <Route
               path="/history"

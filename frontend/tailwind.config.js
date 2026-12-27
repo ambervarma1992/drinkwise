@@ -9,7 +9,22 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Figtree', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+      },
       colors: {
+        gray: {
+          100: '#f4f2f8',
+          200: '#e4e1ec',
+          300: '#cbc7d8',
+          400: '#a29db4',
+          500: '#79748c',
+          600: '#4a4559',
+          700: '#35303f',
+          800: '#211e2b',
+          900: '#15131c',
+        },
         primary: {
           50: '#f0f9ff',
           100: '#e0f2fe',

@@ -11,7 +11,7 @@ import {
 } from '../lib/backlog';
 
 const inputClass =
-  'w-full px-3 py-2 bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500';
+  'w-full px-3 py-2 bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500';
 
 const firstDrink = drinkCategories[0].drinks[1].name;
 
@@ -143,8 +143,8 @@ export function Backlog() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-center mb-2">Log Past Drinks</h1>
-      <p className="text-gray-300 text-center mb-8">
+      <h1 className="page-title mb-1">Log Past Drinks</h1>
+      <p className="text-gray-400 mb-6">
         Add a night you didn't track live. It counts towards your history and stats.
       </p>
 
@@ -228,7 +228,7 @@ export function Backlog() {
 
         {error && <p role="alert" className="text-red-400 text-sm">{error}</p>}
 
-        <button type="submit" disabled={saving} className="w-full py-3 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg font-semibold hover:opacity-90 disabled:opacity-50">
+        <button type="submit" disabled={saving} className="w-full py-3 btn-primary rounded-lg font-semibold hover:opacity-90 disabled:opacity-50">
           {saving ? 'Saving...' : `Save (${totalUnits.toFixed(1)} units)`}
         </button>
       </form>

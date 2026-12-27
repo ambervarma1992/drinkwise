@@ -121,21 +121,21 @@ export function History() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-purple-500"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-amber-500"></div>
       </div>
     );
   }
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-center mb-8">Drinking History</h1>
+      <h1 className="page-title mb-6">Drinking History</h1>
       
       <MonthSelector
         selectedMonth={selectedMonth}
         onMonthChange={setSelectedMonth}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 mb-8">
         <div className="bg-gray-800 rounded-lg p-4">
           <h3 className="text-gray-400 mb-1">Total Sessions</h3>
           <p className="text-2xl font-bold">{monthlyStats.totalSessions}</p>

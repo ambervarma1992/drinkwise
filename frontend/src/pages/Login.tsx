@@ -19,7 +19,7 @@ export function Login() {
     <div className="flex h-full items-center justify-center p-4">
       <div className="card w-full max-w-md space-y-8">
         <div className="text-center">
-          <h1 className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-4xl font-bold text-transparent">
+          <h1 className="font-display text-4xl font-bold">
             Welcome to DrinkWise
           </h1>
           <p className="mt-3 text-gray-300">
@@ -30,7 +30,7 @@ export function Login() {
         <div className="mt-8">
           <button
             onClick={handleGoogleLogin}
-            className="flex w-full items-center justify-center space-x-3 rounded-lg bg-white px-4 py-3 text-gray-800 transition-all hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-gray-900"
+            className="flex w-full items-center justify-center space-x-3 rounded-lg bg-white px-4 py-3 text-gray-800 transition-all hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 focus:ring-offset-gray-900"
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24">
               <path

@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { useWeeks } from '../lib/useWeeks';
+import { WeekMeter } from '../components/WeekMeter';
 
 interface ActiveSession {
   id: string;
@@ -24,6 +26,7 @@ interface MonthlyStats {
 
 export function Dashboard() {
   const navigate = useNavigate();
+  const { weeks, error: weekError } = useWeeks(1);
   const [showNameDialog, setShowNameDialog] = useState(false);
   const [sessionName, setSessionName] = useState('Session');
   const [loading, setLoading] = useState(false);
@@ -194,24 +197,29 @@ export function Dashboard() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[calc(100vh-64px)] p-4">
-      <div className="text-center space-y-8 w-full max-w-2xl">
-        <div>
-          <h1 className="bg-gradient-to-r from-cyan-400 to-pink-400 bg-clip-text text-4xl font-bold text-transparent">
-            Welcome to DrinkWise
-          </h1>
-          <p className="mt-3 text-gray-300">
-            Track your drinks and stay mindful of your consumption
-          </p>
-        </div>
+    <div className="flex flex-col items-center">
+      <div className="text-center space-y-4 w-full max-w-2xl">
+        <section className="panel text-left">
+          <h1 className="sr-only">Home</h1>
+          {weekError ? (
+            <p className="text-red-300">Couldn't load this week. Refresh to try again.</p>
+          ) : weeks ? (
+            <WeekMeter total={weeks[weeks.length - 1].total} />
+          ) : (
+            <p className="text-gray-400">Loading this week…</p>
+          )}
+          <button onClick={() => navigate('/stats')} className="mt-4 text-sm font-medium text-amber-300 hover:text-amber-200">
+            See weekly stats
+          </button>
+        </section>
 
         {activeSession ? (
-          <div className="bg-gray-800/50 backdrop-blur-sm rounded-lg p-6 border border-gray-700">
+          <div className="panel text-left">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-semibold">{activeSession.name}</h2>
               <button
                 onClick={() => navigate(`/session/${activeSession.id}`)}
-                className="px-4 py-2 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg text-sm font-medium hover:opacity-90 transition-opacity"
+                className="px-4 py-2 btn-primary rounded-lg text-sm font-medium"
               >
                 Go to Session →
               </button>
@@ -238,21 +246,14 @@ export function Dashboard() {
         ) : (
           <button
             onClick={() => setShowNameDialog(true)}
-            className="px-6 py-3 bg-gradient-to-r from-cyan-400 to-pink-400 rounded-lg font-medium"
+            className="btn-primary w-full px-6 py-4 rounded-xl font-semibold text-lg"
           >
             Start New Session
           </button>
         )}
 
-        <button
-          onClick={() => navigate('/backlog')}
-          className="block mx-auto px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg font-medium transition-colors"
-        >
-          Log Past Drinks
-        </button>
-
         {monthlyStats && (
-          <div className="bg-gray-800/50 backdrop-blur-sm rounded-lg p-6 border border-gray-700">
+          <div className="panel text-left">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-semibold">This Month's Stats</h2>
             </div>
@@ -294,8 +295,8 @@ export function Dashboard() {
         )}
 
         {showNameDialog && (
-          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center">
-            <div className="bg-white/10 backdrop-blur-lg rounded-lg p-6 w-full max-w-md">
+          <div className="fixed inset-0 z-[100] p-4 bg-black/60 flex items-center justify-center">
+            <div className="panel w-full max-w-md text-left">
               <h2 className="text-xl font-bold mb-4">Name Your Session</h2>
               <input
                 type="text"
@@ -314,7 +315,7 @@ export function Dashboard() {
                 <button
                   onClick={startNewSession}
                   disabled={loading}
-                  className="px-4 py-2 bg-gradient-to-r from-cyan-400 to-pink-400 rounded-lg font-medium"
+                  className="px-4 py-2 btn-primary rounded-lg font-medium"
                 >
                   {loading ? 'Starting...' : 'Start Session'}
                 </button>

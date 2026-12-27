@@ -72,7 +72,7 @@ export function SessionSummary() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-purple-500"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-amber-500"></div>
       </div>
     );
   }
@@ -83,7 +83,7 @@ export function SessionSummary() {
         <h2 className="text-2xl font-bold text-gray-200">No drinks recorded in this session</h2>
         <button
           onClick={() => navigate('/dashboard')}
-          className="mt-4 px-6 py-3 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg font-semibold hover:opacity-90 transition-opacity"
+          className="mt-4 px-6 py-3 btn-primary rounded-lg font-semibold"
         >
           Go to Dashboard
         </button>
@@ -128,7 +128,7 @@ export function SessionSummary() {
       <div className="flex flex-col items-center space-y-4">
         <button
           onClick={() => navigate('/dashboard')}
-          className="px-8 py-3 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg font-semibold hover:opacity-90 transition-opacity w-full max-w-md"
+          className="px-8 py-3 btn-primary rounded-lg font-semibold w-full max-w-md"
         >
           Go Home
         </button>

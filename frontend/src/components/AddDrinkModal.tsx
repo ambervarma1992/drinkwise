@@ -84,7 +84,7 @@ export function AddDrinkModal({ isOpen, onClose, onAddDrink }: AddDrinkModalProp
                   placeholder="Search drinks..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-4 py-2 bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
               
@@ -94,7 +94,7 @@ export function AddDrinkModal({ isOpen, onClose, onAddDrink }: AddDrinkModalProp
                   onClick={() => setSelectedCategory('all')}
                   className={`px-3 py-1 rounded-full text-sm ${
                     selectedCategory === 'all'
-                      ? 'bg-purple-500 text-white'
+                      ? 'bg-amber-500 text-gray-900'
                       : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
                   }`}
                 >
@@ -107,7 +107,7 @@ export function AddDrinkModal({ isOpen, onClose, onAddDrink }: AddDrinkModalProp
                     onClick={() => setSelectedCategory(category.name)}
                     className={`px-3 py-1 rounded-full text-sm ${
                       selectedCategory === category.name
-                        ? 'bg-purple-500 text-white'
+                        ? 'bg-amber-500 text-gray-900'
                         : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
                     }`}
                   >
@@ -133,13 +133,13 @@ export function AddDrinkModal({ isOpen, onClose, onAddDrink }: AddDrinkModalProp
                     onClick={() => setSelectedDrink(drink)}
                     className={`text-left p-4 rounded-lg transition-all ${
                       selectedDrink?.name === drink.name
-                        ? 'bg-purple-500 ring-2 ring-purple-400'
+                        ? 'bg-gray-600 ring-2 ring-amber-400'
                         : 'bg-gray-700/50 hover:bg-gray-700 border border-gray-600'
                     }`}
                   >
                     <div className="flex justify-between items-start mb-2">
                       <span className="font-medium">{drink.name}</span>
-                      <span className="text-xl font-bold text-purple-300 ml-2">
+                      <span className="text-xl font-bold text-amber-300 ml-2">
                         {drink.units}
                       </span>
                     </div>
@@ -187,7 +187,7 @@ export function AddDrinkModal({ isOpen, onClose, onAddDrink }: AddDrinkModalProp
                   id="shared-drink"
                   checked={isShared}
                   onChange={() => setIsShared(!isShared)}
-                  className="accent-purple-500 w-4 h-4"
+                  className="accent-amber-500 w-4 h-4"
                 />
                 <label htmlFor="shared-drink" className="text-sm select-none cursor-pointer">Shared drink (halve units)</label>
               </div>
@@ -203,7 +203,7 @@ export function AddDrinkModal({ isOpen, onClose, onAddDrink }: AddDrinkModalProp
                 <button
                   type="submit"
                   disabled={!selectedDrink}
-                  className="px-6 py-2 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-6 py-2 btn-primary rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   🍸 Add Drink ({selectedDrink?.units || 0} units)
                 </button>

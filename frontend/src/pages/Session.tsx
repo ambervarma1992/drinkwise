@@ -175,7 +175,7 @@ export function Session() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-purple-500"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-amber-500"></div>
       </div>
     );
   }
@@ -250,13 +250,13 @@ export function Session() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <button
             onClick={handleResumeSession}
-            className="px-6 py-3 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg font-semibold hover:opacity-90 transition-opacity"
+            className="px-6 py-3 btn-primary rounded-lg font-semibold"
           >
             Resume Session
           </button>
           <button
             onClick={handleStartNewSession}
-            className="px-6 py-3 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg font-semibold hover:opacity-90 transition-opacity"
+            className="px-6 py-3 btn-primary rounded-lg font-semibold"
           >
             Start New Session
           </button>
@@ -299,7 +299,7 @@ export function Session() {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
         <div className="bg-gray-800 rounded-lg p-4">
           <h3 className="text-gray-400 mb-1">Total Units</h3>
           <p className="text-2xl font-bold">{totalUnits.toFixed(1)}</p>
@@ -364,7 +364,7 @@ export function Session() {
 
       <button
         onClick={() => setShowAddDrinkModal(true)}
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 px-6 py-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full font-semibold hover:opacity-90 transition-all shadow-lg hover:shadow-xl hover:scale-105 text-lg z-[90] touch-manipulation min-h-[56px] min-w-[56px] flex items-center justify-center"
+        className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 px-6 py-4 btn-primary rounded-full font-semibold hover:opacity-90 transition-all shadow-lg hover:shadow-xl hover:scale-105 text-lg z-[90] touch-manipulation min-h-[56px] min-w-[56px] flex items-center justify-center"
         title="Add a new drink to your session"
       >
         <span className="hidden sm:inline">🍸 Add Drink</span>
