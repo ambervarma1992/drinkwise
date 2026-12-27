@@ -117,10 +117,6 @@ export function Backlog() {
         servings.map((item, i) => ({
           session_id: session.id,
           user_id: user.id,
-          drink_name:
-            item.drinkName === CUSTOM_DRINK
-              ? `${CUSTOM_DRINK} (${item.volumeMl}ml, ${item.abv}%)`
-              : item.drinkName,
           units: unitsPerServing(item),
           buzz_level: buzzLevel,
           timestamp: timestamps[i],
