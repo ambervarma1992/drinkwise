@@ -4,7 +4,7 @@ import { drinkCategories, DrinkDefinition } from '../lib/drinks';
 interface AddDrinkModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onAddDrink: (units: number, buzzLevel: number) => void;
+  onAddDrink: (units: number, buzzLevel: number, drinkName: string) => void;
 }
 
 export function AddDrinkModal({ isOpen, onClose, onAddDrink }: AddDrinkModalProps) {
@@ -52,7 +52,7 @@ export function AddDrinkModal({ isOpen, onClose, onAddDrink }: AddDrinkModalProp
     if (isShared) {
       units = units / 2;
     }
-    onAddDrink(units, finalBuzzLevel);
+    onAddDrink(units, finalBuzzLevel, isShared ? `${selectedDrink.name} (shared)` : selectedDrink.name);
     onClose();
   };
 

@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { AddDrinkModal } from '../components/AddDrinkModal';
 import type { Session as SessionType, Drink } from '../lib/supabase';
+import { insertDrinks } from '../lib/insertDrinks';
 import { sessionStats } from '../lib/sessions';
 import { formatTimeElapsed, formatTimeElapsedShort } from '../lib/utils';
 
@@ -73,7 +74,7 @@ export function Session() {
     setLoading(false);
   }
 
-  async function handleAddDrink(units: number, buzzLevel: number) {
+  async function handleAddDrink(units: number, buzzLevel: number, drinkName: string) {
     if (!id || !session) {
       console.error('No session found');
       return;
@@ -114,13 +115,12 @@ export function Session() {
       units: validatedUnits,
       buzz_level: validatedBuzzLevel,
       timestamp: new Date().toISOString(),
+      drink_name: drinkName,
     };
 
     console.log('Attempting to add drink:', drinkData);
 
-    const { error: insertError } = await supabase
-      .from('drinks')
-      .insert([drinkData]);
+    const { error: insertError } = await insertDrinks([drinkData]);
 
     if (insertError) {
       console.error('Error adding drink:', insertError);

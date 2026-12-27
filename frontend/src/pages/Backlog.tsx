@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { insertDrinks } from '../lib/insertDrinks';
 import { drinkCategories } from '../lib/drinks';
 import {
   BacklogItem,
@@ -113,10 +114,14 @@ export function Backlog() {
       );
       const timestamps = spreadTimestamps(start, durationMinutes, servings.length);
 
-      const { error: drinksError } = await supabase.from('drinks').insert(
+      const { error: drinksError } = await insertDrinks(
         servings.map((item, i) => ({
           session_id: session.id,
           user_id: user.id,
+          drink_name:
+            item.drinkName === CUSTOM_DRINK
+              ? `${CUSTOM_DRINK} (${item.volumeMl}ml, ${item.abv}%)`
+              : item.drinkName,
           units: unitsPerServing(item),
           buzz_level: buzzLevel,
           timestamp: timestamps[i],
