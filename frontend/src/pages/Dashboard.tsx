@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
-import { useWeeks } from '../lib/useWeeks';
+import { useEntries } from '../lib/useEntries';
+import { buildWeeks } from '../lib/weekly';
 import { WeekMeter } from '../components/WeekMeter';
 
 interface ActiveSession {
@@ -26,7 +27,7 @@ interface MonthlyStats {
 
 export function Dashboard() {
   const navigate = useNavigate();
-  const { weeks, error: weekError } = useWeeks(1);
+  const { entries, error: weekError } = useEntries();
   const [showNameDialog, setShowNameDialog] = useState(false);
   const [sessionName, setSessionName] = useState('Session');
   const [loading, setLoading] = useState(false);
@@ -203,13 +204,13 @@ export function Dashboard() {
           <h1 className="sr-only">Home</h1>
           {weekError ? (
             <p className="text-red-300">Couldn't load this week. Refresh to try again.</p>
-          ) : weeks ? (
-            <WeekMeter total={weeks[weeks.length - 1].total} />
+          ) : entries ? (
+            <WeekMeter total={buildWeeks(entries, 1)[0].total} />
           ) : (
             <p className="text-gray-400">Loading this week…</p>
           )}
           <button onClick={() => navigate('/stats')} className="mt-4 text-sm font-medium text-amber-300 hover:text-amber-200">
-            See weekly stats
+            See stats and calendar
           </button>
         </section>
 
