@@ -222,7 +222,7 @@ export function Backlog() {
         </button>
 
         <label className="block bg-gray-800 rounded-lg p-4">
-          <span className="font-medium">Buzz level: {buzzLevel}/10</span>
+          <span className="font-medium">Peak buzz: {buzzLevel}/10</span>
           <input type="range" min="0" max="10" value={buzzLevel} onChange={e => setBuzzLevel(Number(e.target.value))} className="w-full mt-3" />
         </label>
 
