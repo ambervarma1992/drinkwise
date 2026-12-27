@@ -5,6 +5,7 @@ import { Session } from '@supabase/supabase-js';
 import { Login } from './pages/Login';
 import { Dashboard } from './pages/Dashboard';
 import { History } from './pages/History';
+import { Backlog } from './pages/Backlog';
 import { Session as SessionPage } from './pages/Session';
 import { SessionSummary } from './pages/SessionSummary';
 import { Navigation } from './components/Navigation';
@@ -65,6 +66,16 @@ function App() {
               element={
                 session ? (
                   <History />
+                ) : (
+                  <Navigate to="/" replace />
+                )
+              }
+            />
+            <Route
+              path="/backlog"
+              element={
+                session ? (
+                  <Backlog />
                 ) : (
                   <Navigate to="/" replace />
                 )

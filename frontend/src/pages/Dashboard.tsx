@@ -244,6 +244,13 @@ export function Dashboard() {
           </button>
         )}
 
+        <button
+          onClick={() => navigate('/backlog')}
+          className="block mx-auto px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg font-medium transition-colors"
+        >
+          Log Past Drinks
+        </button>
+
         {monthlyStats && (
           <div className="bg-gray-800/50 backdrop-blur-sm rounded-lg p-6 border border-gray-700">
             <div className="flex justify-between items-center mb-4">
