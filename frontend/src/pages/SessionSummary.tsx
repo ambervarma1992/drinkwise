@@ -118,7 +118,7 @@ export function SessionSummary() {
         <div className="space-y-2">
           <p>Total Drinks: {drinks.length}</p>
           <p>Time Elapsed: {formatTimeElapsed(duration)}</p>
-          <p>Drinks Per Hour: {Math.round(drinksPerHour)}</p>
+          <p>Drinks Per Hour: {drinksPerHour.toFixed(1)}</p>
           <p>Final Buzz Level: {finalBuzzLevel}/10</p>
           <p>Peak Buzz Level: {peakBuzzLevel}/10</p>
           <p>Peak Drink Rate: {Math.round(peakDrinkRate)}/hr</p>

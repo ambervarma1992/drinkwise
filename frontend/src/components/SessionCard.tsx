@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import type { Session, Drink } from '../lib/types';
+import { sessionStats } from '../lib/sessions';
 
 interface SessionCardProps {
   session: Session;
@@ -80,7 +81,7 @@ export function SessionCard({ session, drinks, onDelete }: SessionCardProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
         <div>
           <p className="text-gray-400 text-sm">Total Units</p>
           <p className="text-xl font-semibold">{totalUnits.toFixed(1)}</p>
@@ -88,6 +89,10 @@ export function SessionCard({ session, drinks, onDelete }: SessionCardProps) {
         <div>
           <p className="text-gray-400 text-sm">Peak Rate</p>
           <p className="text-xl font-semibold">{peakUnitsPerHour.toFixed(1)}/hr</p>
+        </div>
+        <div>
+          <p className="text-gray-400 text-sm">Drinks/hr</p>
+          <p className="text-xl font-semibold">{sessionStats(session, drinks).drinksPerHour.toFixed(1)}</p>
         </div>
         <div>
           <p className="text-gray-400 text-sm">Peak Buzz</p>

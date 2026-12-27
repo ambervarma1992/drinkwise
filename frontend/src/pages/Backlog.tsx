@@ -143,7 +143,7 @@ export function Backlog() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
-      <h1 className="page-title mb-1">Log Past Drinks</h1>
+      <h1 className="page-title mb-1">Log drinks</h1>
       <p className="text-gray-400 mb-6">
         Add a night you didn't track live. It counts towards your history and stats.
       </p>

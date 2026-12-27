@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { CompareChart, PREVIOUS_PERIOD, THIS_PERIOD, TrendChart } from '../components/Charts';
 import { DrinkCalendar } from '../components/DrinkCalendar';
+import { SessionList } from '../components/SessionList';
+import { sessionStats } from '../lib/sessions';
 import {
   dayTotals, daysIn, limitFor, Period, periodLabel, periodStart, shift, sumDays, trackedDays, unitsOn,
 } from '../lib/periods';
@@ -11,7 +13,7 @@ const PERIODS: Period[] = ['week', 'month', 'year'];
 const TREND_LENGTH = { week: 12, month: 12, year: 5 };
 
 export function Stats() {
-  const { entries, error } = useEntries();
+  const { entries, sessions, error } = useEntries();
   const [period, setPeriod] = useState<Period>('week');
   const [anchor, setAnchor] = useState(new Date());
   const totals = useMemo(() => dayTotals(entries ?? []), [entries]);
@@ -60,12 +62,30 @@ export function Stats() {
     : period === 'month' ? ['1–7', '8–14', '15–21', '22–28', '29+']
     : Array.from({ length: 12 }, (_, m) => new Date(2000, m, 1).toLocaleDateString(undefined, { month: 'short' }));
 
+  // Sessions that started in this period, newest first; empty ones are ignored.
+  const end = shift(period, start, 1);
+  const rows = sessions
+    .filter(s => new Date(s.start_time) >= start && new Date(s.start_time) < end)
+    .map(s => ({
+      id: s.id,
+      name: s.name,
+      start: new Date(s.start_time),
+      live: !s.end_time,
+      ...sessionStats(s, entries.filter(e => e.session_id === s.id)),
+    }))
+    .filter(r => r.drinks > 0)
+    .reverse();
+  const average = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
+  // A period shorter than a week counts as one week, so a few days aren't scaled up.
+  const weeklyAverage = total / (Math.max(7, tracked.length) / 7);
+
   const names: [string, string] = [periodLabel(period, start, true), periodLabel(period, previousStart, true)];
-  const share = (n: number) => (tracked.length ? `${Math.round((n / tracked.length) * 100)}% of ${tracked.length} days` : 'no data');
+  const drankPercent = Math.round((drank / tracked.length) * 100);
+  const share = (percent: number) => (tracked.length ? `${percent}% of ${tracked.length} days` : 'no data');
 
   const facts = [
-    { label: 'Days you drank', value: tracked.length ? drank : '–', note: share(drank) },
-    { label: 'Sober days', value: tracked.length ? tracked.length - drank : '–', note: share(tracked.length - drank) },
+    { label: 'Days you drank', value: tracked.length ? drank : '–', note: share(drankPercent) },
+    { label: 'Sober days', value: tracked.length ? tracked.length - drank : '–', note: share(100 - drankPercent) },
     { label: 'Units', value: formatUnits(total), note: total > limit ? `▲ over the ${Math.round(limit)} limit` : `limit is ${Math.round(limit)}` },
     {
       label: `vs ${periodLabel(period, previousStart, true)}`,
@@ -75,6 +95,25 @@ export function Stats() {
         : `units${isCurrent ? ' by this point' : ''}; drank ${previousDrank} ${previousDrank === 1 ? 'day' : 'days'}`,
     },
   ];
+  if (period !== 'week') {
+    facts.push({
+      label: 'Average units a week',
+      value: tracked.length ? formatUnits(weeklyAverage) : '–',
+      note: `NHS limit is ${WEEKLY_LIMIT}`,
+    });
+  }
+  facts.push(
+    {
+      label: 'Drinks an hour',
+      value: rows.length ? average(rows.map(r => r.drinksPerHour)).toFixed(1) : '–',
+      note: 'average per session',
+    },
+    {
+      label: 'Peak buzz',
+      value: rows.length ? `${Math.max(...rows.map(r => r.peakBuzz))}/10` : '–',
+      note: rows.length ? `sessions peak at ${average(rows.map(r => r.peakBuzz)).toFixed(1)} on average` : 'no sessions',
+    },
+  );
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
@@ -163,6 +202,11 @@ export function Stats() {
           ))}
         </div>
         <CompareChart key={period} labels={bucketLabels} current={buckets(start)} previous={buckets(previousStart)} names={names} />
+      </section>
+
+      <section className="panel">
+        <h3 className="section-title mb-2">Sessions</h3>
+        <SessionList key={`${period}-${start.getTime()}`} rows={rows} />
       </section>
     </div>
   );

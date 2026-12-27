@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useEntries } from '../lib/useEntries';
 import { buildWeeks } from '../lib/weekly';
+import { sessionStats } from '../lib/sessions';
 import { WeekMeter } from '../components/WeekMeter';
 
 interface ActiveSession {
@@ -193,7 +194,9 @@ export function Dashboard() {
     return {
       totalUnits,
       unitsPerHour,
+      drinksPerHour: sessionStats({ start_time: session.start_time, end_time: null }, drinks).drinksPerHour,
       currentBuzzLevel,
+      peakBuzz: sessionStats({ start_time: session.start_time, end_time: null }, drinks).peakBuzz,
     };
   };
 
@@ -214,6 +217,13 @@ export function Dashboard() {
           </button>
         </section>
 
+        <button
+          onClick={() => navigate('/backlog')}
+          className="btn-primary w-full px-6 py-4 rounded-xl font-semibold text-lg"
+        >
+          Log drinks
+        </button>
+
         {activeSession ? (
           <div className="panel text-left">
             <div className="flex justify-between items-center mb-4">
@@ -226,19 +236,21 @@ export function Dashboard() {
               </button>
             </div>
             
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {Object.entries(calculateStats(activeSession)).map(([key, value]) => (
                 <div key={key} className="bg-gray-900/50 rounded-lg p-4">
                   <p className="text-gray-400 text-sm mb-1">
                     {key === 'totalUnits' ? 'Total Units' :
                      key === 'unitsPerHour' ? 'Units/Hour' :
+                     key === 'drinksPerHour' ? 'Drinks/Hour' :
+                     key === 'peakBuzz' ? 'Peak Buzz' :
                      'Buzz Level'}
                   </p>
                   <p className="text-xl font-semibold">
                     {key === 'unitsPerHour' ? value.toFixed(1) : 
-                     key === 'totalUnits' ? value.toFixed(1) :
+                     key === 'totalUnits' || key === 'drinksPerHour' ? value.toFixed(1) :
                      value}
-                    {key === 'currentBuzzLevel' && '/10'}
+                    {(key === 'currentBuzzLevel' || key === 'peakBuzz') && '/10'}
                   </p>
                 </div>
               ))}
@@ -247,9 +259,9 @@ export function Dashboard() {
         ) : (
           <button
             onClick={() => setShowNameDialog(true)}
-            className="btn-primary w-full px-6 py-4 rounded-xl font-semibold text-lg"
+            className="w-full px-6 py-3 rounded-xl font-medium border border-gray-600 text-gray-200 hover:bg-gray-800"
           >
-            Start New Session
+            Start live session
           </button>
         )}
 

@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { AddDrinkModal } from '../components/AddDrinkModal';
 import type { Session as SessionType, Drink } from '../lib/supabase';
+import { sessionStats } from '../lib/sessions';
 import { formatTimeElapsed, formatTimeElapsedShort } from '../lib/utils';
 
 export function Session() {
@@ -200,6 +201,8 @@ export function Session() {
       return drinks.slice(0, i + 1).reduce((sum, d) => sum + d.units, 0) / hoursSinceStart;
     })) : 0;
 
+    const stats = sessionStats(session, drinks);
+
     return (
       <div className="max-w-4xl mx-auto px-4 py-8">
         <div className="text-center mb-8">
@@ -230,6 +233,14 @@ export function Session() {
             <div>
               <p className="text-gray-400 text-sm">Peak Units/Hour</p>
               <p className="text-lg font-semibold">{peakDrinkRate.toFixed(1)}/hr</p>
+            </div>
+            <div>
+              <p className="text-gray-400 text-sm">Drinks/Hour</p>
+              <p className="text-lg font-semibold">{stats.drinksPerHour.toFixed(1)}</p>
+            </div>
+            <div>
+              <p className="text-gray-400 text-sm">Peak Buzz</p>
+              <p className="text-lg font-semibold">{stats.peakBuzz}/10</p>
             </div>
             <div>
               <p className="text-gray-400 text-sm">Start Time</p>
@@ -277,6 +288,7 @@ export function Session() {
   const totalUnits = drinks.reduce((sum, drink) => sum + drink.units, 0);
   const hoursSinceStart = Math.max(1, Math.ceil(duration / 3600));
   const unitsPerHour = totalUnits / hoursSinceStart;
+  const stats = sessionStats(session, drinks, now);
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
@@ -299,7 +311,7 @@ export function Session() {
         </button>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
         <div className="bg-gray-800 rounded-lg p-4">
           <h3 className="text-gray-400 mb-1">Total Units</h3>
           <p className="text-2xl font-bold">{totalUnits.toFixed(1)}</p>
@@ -321,6 +333,14 @@ export function Session() {
         <div className="bg-gray-800 rounded-lg p-4">
           <h3 className="text-gray-400 mb-1">Buzz Level</h3>
           <p className="text-2xl font-bold">{drinks.length > 0 ? drinks[drinks.length - 1].buzz_level : 0}/10</p>
+        </div>
+        <div className="bg-gray-800 rounded-lg p-4">
+          <h3 className="text-gray-400 mb-1">Drinks/Hour</h3>
+          <p className="text-2xl font-bold">{drinks.length === 0 ? '-' : stats.drinksPerHour.toFixed(1)}</p>
+        </div>
+        <div className="bg-gray-800 rounded-lg p-4">
+          <h3 className="text-gray-400 mb-1">Peak Buzz</h3>
+          <p className="text-2xl font-bold">{stats.peakBuzz}/10</p>
         </div>
       </div>
 
