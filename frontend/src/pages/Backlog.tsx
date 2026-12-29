@@ -31,7 +31,7 @@ export function Backlog() {
   const navigate = useNavigate();
   const yesterday = toDateInput(new Date(Date.now() - 24 * 60 * 60 * 1000));
 
-  const [name, setName] = useState('Past session');
+  const [name, setName] = useState('');
   const [date, setDate] = useState(yesterday);
   const [time, setTime] = useState('20:00');
   const [hours, setHours] = useState('2');
@@ -153,7 +153,7 @@ export function Backlog() {
         <div className="bg-gray-800 rounded-lg p-4 grid grid-cols-2 gap-4">
           <label className="col-span-2 text-sm text-gray-400">
             Name
-            <input type="text" value={name} onChange={e => setName(e.target.value)} className={`${inputClass} mt-1 text-white`} />
+            <input type="text" placeholder="Past session" value={name} onChange={e => setName(e.target.value)} className={`${inputClass} mt-1 text-white`} />
           </label>
           <label className="text-sm text-gray-400">
             Date

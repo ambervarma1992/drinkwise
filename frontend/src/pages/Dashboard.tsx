@@ -30,7 +30,7 @@ export function Dashboard() {
   const navigate = useNavigate();
   const { entries, error: weekError } = useEntries();
   const [showNameDialog, setShowNameDialog] = useState(false);
-  const [sessionName, setSessionName] = useState('Session');
+  const [sessionName, setSessionName] = useState('');
   const [loading, setLoading] = useState(false);
   const [activeSession, setActiveSession] = useState<ActiveSession | null>(null);
   const [monthlyStats, setMonthlyStats] = useState<MonthlyStats | null>(null);
@@ -163,7 +163,7 @@ export function Dashboard() {
         .insert([
           {
             user_id: user.id,
-            name: sessionName,
+            name: sessionName.trim() || 'Session',
             start_time: new Date().toISOString(),
             is_active: true
           }
@@ -316,7 +316,8 @@ export function Dashboard() {
                 value={sessionName}
                 onChange={(e) => setSessionName(e.target.value)}
                 className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 mb-4"
-                placeholder="Session Name"
+                placeholder="Session name (optional)"
+                autoFocus
               />
               <div className="flex justify-end space-x-3">
                 <button
