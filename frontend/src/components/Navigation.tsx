@@ -12,7 +12,7 @@ const links = [
 export function Navigation() {
   const tab = (primary?: boolean) => ({ isActive }: { isActive: boolean }) =>
     primary
-      ? `flex-1 sm:flex-none text-center px-3 py-3 sm:py-2 rounded-lg text-sm font-semibold btn-primary ${isActive ? 'ring-2 ring-gray-100' : ''}`
+      ? `flex-1 sm:flex-none text-center px-3 py-3 sm:py-2 rounded-lg text-sm font-semibold border border-amber-500 ${isActive ? 'btn-primary' : 'text-amber-300'}`
       : `flex-1 sm:flex-none text-center px-3 py-3 sm:py-2 rounded-lg text-sm font-medium transition-colors ${
       isActive ? 'bg-gray-700 text-amber-300' : 'text-gray-300 hover:text-white'
     }`;

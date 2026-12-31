@@ -5,7 +5,7 @@ import { AddDrinkModal } from '../components/AddDrinkModal';
 import type { Session as SessionType, Drink } from '../lib/supabase';
 import { insertDrinks } from '../lib/insertDrinks';
 import { sessionStats } from '../lib/sessions';
-import { formatTimeElapsed, formatTimeElapsedShort } from '../lib/utils';
+import { formatDuration, formatTimeElapsed } from '../lib/utils';
 
 export function Session() {
   const { id } = useParams();
@@ -286,110 +286,86 @@ export function Session() {
   const now = new Date();
   const duration = (now.getTime() - startTime.getTime()) / 1000;
   const totalUnits = drinks.reduce((sum, drink) => sum + drink.units, 0);
-  const hoursSinceStart = Math.max(1, Math.ceil(duration / 3600));
-  const unitsPerHour = totalUnits / hoursSinceStart;
+  const unitsPerHour = totalUnits / Math.max(1, Math.ceil(duration / 3600));
   const stats = sessionStats(session, drinks, now);
+  const started = drinks.length > 0;
+
+  const figures = [
+    ['Time', started ? formatDuration(duration) : '–'],
+    ['Units/hour', started ? unitsPerHour.toFixed(1) : '–'],
+    ['Drinks/hour', started ? stats.drinksPerHour.toFixed(1) : '–'],
+    ['Drinks', drinks.length],
+    ['Buzz now', `${started ? drinks[drinks.length - 1].buzz_level : 0}/10`],
+    ['Peak buzz', `${stats.peakBuzz}/10`],
+  ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
-      <div className="flex justify-between items-center mb-8">
-        <div className="flex items-center space-x-4">
-          <button
-            onClick={() => navigate(-1)}
-            className="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors"
-            title="Go Back"
-          >
-            ←
-          </button>
-          <h1 className="text-3xl font-bold">Session: {session.name}</h1>
-        </div>
+    <div className="max-w-2xl mx-auto space-y-4">
+      <div className="flex items-center gap-3">
+        <button
+          onClick={() => navigate(-1)}
+          className="w-11 h-11 shrink-0 rounded-lg bg-gray-800 hover:bg-gray-700"
+          aria-label="Go back"
+        >
+          ←
+        </button>
+        <h1 className="page-title flex-1 min-w-0 truncate">{session.name}</h1>
         <button
           onClick={handleEndSession}
-          className="px-4 py-2 bg-red-500 rounded-lg font-semibold hover:bg-red-600 transition-colors"
+          className="shrink-0 px-4 h-11 rounded-lg text-sm font-semibold border border-red-400 text-red-300 hover:bg-red-500/20"
         >
-          End Session
+          End
         </button>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
-        <div className="bg-gray-800 rounded-lg p-4">
-          <h3 className="text-gray-400 mb-1">Total Units</h3>
-          <p className="text-2xl font-bold">{totalUnits.toFixed(1)}</p>
-        </div>
-        <div className="bg-gray-800 rounded-lg p-4">
-          <h3 className="text-gray-400 mb-1">Time</h3>
-          <p className="text-2xl font-bold">
-            {drinks.length === 0 ? (
-              'Waiting for first drink...'
-            ) : (
-              formatTimeElapsed(duration)
-            )}
-          </p>
-        </div>
-        <div className="bg-gray-800 rounded-lg p-4">
-          <h3 className="text-gray-400 mb-1">Units/Hour</h3>
-          <p className="text-2xl font-bold">{drinks.length === 0 ? '-' : unitsPerHour.toFixed(1)}</p>
-        </div>
-        <div className="bg-gray-800 rounded-lg p-4">
-          <h3 className="text-gray-400 mb-1">Buzz Level</h3>
-          <p className="text-2xl font-bold">{drinks.length > 0 ? drinks[drinks.length - 1].buzz_level : 0}/10</p>
-        </div>
-        <div className="bg-gray-800 rounded-lg p-4">
-          <h3 className="text-gray-400 mb-1">Drinks/Hour</h3>
-          <p className="text-2xl font-bold">{drinks.length === 0 ? '-' : stats.drinksPerHour.toFixed(1)}</p>
-        </div>
-        <div className="bg-gray-800 rounded-lg p-4">
-          <h3 className="text-gray-400 mb-1">Peak Buzz</h3>
-          <p className="text-2xl font-bold">{stats.peakBuzz}/10</p>
-        </div>
-      </div>
-
-      <div className="overflow-x-auto">
-        <table className="w-full">
-          <thead>
-            <tr className="text-left border-b border-gray-700">
-              <th className="pb-2">Time</th>
-              <th className="pb-2">Drink</th>
-              <th className="pb-2">Units</th>
-              <th className="pb-2">Buzz Level</th>
-              <th className="pb-2">Units/Hour</th>
-              <th className="pb-2">Time Since Start</th>
-            </tr>
-          </thead>
-          <tbody>
-            {drinks.map((drink, index) => {
-              const drinkTime = new Date(drink.timestamp);
-              const timeSinceStart = (drinkTime.getTime() - startTime.getTime()) / 1000;
-              const hoursSinceStart = Math.max(1, Math.ceil(timeSinceStart / 3600));
-              const currentUnitsPerHour = drinks
-                .slice(0, index + 1)
-                .reduce((sum, d) => sum + d.units, 0) / hoursSinceStart;
-
-              return (
-                <tr key={drink.id} className="border-b border-gray-700">
-                  <td className="py-2">{drinkTime.toLocaleTimeString()}</td>
-                  <td className="py-2">{drink.drink_name || 'Standard Drink'}</td>
-                  <td className="py-2">{drink.units.toFixed(1)}</td>
-                  <td className="py-2">{drink.buzz_level}/10</td>
-                  <td className="py-2">{currentUnitsPerHour.toFixed(1)}</td>
-                  <td className="py-2">
-                    {formatTimeElapsedShort(timeSinceStart)}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      <section className="panel">
+        <p className="font-display">
+          <span className="text-6xl font-bold tabular-nums">{totalUnits.toFixed(1)}</span>
+          <span className="text-xl text-gray-400"> units</span>
+        </p>
+        <dl className="mt-4 grid grid-cols-3 gap-x-3 gap-y-4">
+          {figures.map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-xs text-gray-400">{label}</dt>
+              <dd className="text-xl font-semibold tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <button
         onClick={() => setShowAddDrinkModal(true)}
-        className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 px-6 py-4 btn-primary rounded-full font-semibold hover:opacity-90 transition-all shadow-lg hover:shadow-xl hover:scale-105 text-lg z-[90] touch-manipulation min-h-[56px] min-w-[56px] flex items-center justify-center"
-        title="Add a new drink to your session"
+        className="btn-primary w-full py-4 rounded-xl font-semibold text-lg touch-manipulation"
       >
-        <span className="hidden sm:inline">🍸 Add Drink</span>
-        <span className="sm:hidden text-2xl">🍸</span>
+        Add drink
       </button>
+
+      {started ? (
+        <ul className="panel !py-1 divide-y divide-gray-700">
+          {drinks.map((drink, index) => {
+            const time = new Date(drink.timestamp);
+            const since = (time.getTime() - startTime.getTime()) / 1000;
+            return (
+              <li key={drink.id} className="flex items-center justify-between gap-3 py-3">
+                <div className="min-w-0">
+                  <p className="font-medium">{drink.drink_name || 'Standard Drink'}</p>
+                  <p className="text-sm text-gray-400">
+                    {time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    {index > 0 && `, ${formatDuration(since)} in`}
+                    {`, buzz ${drink.buzz_level}/10`}
+                  </p>
+                </div>
+                <p className="shrink-0 text-right">
+                  <span className="text-xl font-bold tabular-nums">{drink.units.toFixed(1)}</span>
+                  <span className="block text-xs text-gray-400">units</span>
+                </p>
+              </li>
+            );
+          }).reverse()}
+        </ul>
+      ) : (
+        <p className="text-center text-gray-400 py-6">No drinks yet. Add your first one.</p>
+      )}
 
       <AddDrinkModal
         isOpen={showAddDrinkModal}

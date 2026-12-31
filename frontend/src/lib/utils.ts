@@ -17,3 +17,8 @@ export function formatTimeElapsedShort(seconds: number): string {
   }
   return `${remainingSeconds}s`;
 } 
+// "45m" or "1h 57m"
+export function formatDuration(seconds: number): string {
+  const minutes = Math.max(0, Math.floor(seconds / 60));
+  return minutes < 60 ? `${minutes}m` : `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
+}

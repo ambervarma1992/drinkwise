@@ -7,6 +7,7 @@ import { Dashboard } from './pages/Dashboard';
 import { History } from './pages/History';
 import { Backlog } from './pages/Backlog';
 import { Stats } from './pages/Stats';
+import { EditSession } from './pages/EditSession';
 import { Session as SessionPage } from './pages/Session';
 import { SessionSummary } from './pages/SessionSummary';
 import { Navigation } from './components/Navigation';
@@ -61,6 +62,10 @@ function App() {
                   <Navigate to="/" replace />
                 )
               }
+            />
+            <Route
+              path="/session/:id/edit"
+              element={session ? <EditSession /> : <Navigate to="/" replace />}
             />
             <Route
               path="/stats"

@@ -31,6 +31,7 @@ export function SessionCard({ session, drinks, onDelete }: SessionCardProps) {
   }));
 
   async function handleDelete() {
+    if (!window.confirm(`Delete "${session.name}" and its drinks? This can't be undone.`)) return;
     setIsDeleting(true);
     try {
       // Delete drinks first due to foreign key constraint
@@ -70,6 +71,16 @@ export function SessionCard({ session, drinks, onDelete }: SessionCardProps) {
           >
             📊
           </button>
+          {session.end_time && (
+            <button
+              onClick={() => navigate(`/session/${session.id}/edit`)}
+              className="p-2 rounded-lg bg-gray-700 hover:bg-gray-600 transition-colors"
+              title="Edit Session"
+              aria-label="Edit Session"
+            >
+              ✏️
+            </button>
+          )}
           <button
             onClick={handleDelete}
             disabled={isDeleting}
