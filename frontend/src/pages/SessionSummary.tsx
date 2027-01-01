@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import type { Session as SessionType, Drink } from '../lib/supabase';
 import { formatTimeElapsed } from '../lib/utils';
+import { markResumed } from '../lib/autoClose';
 
 export function SessionSummary() {
   const { id } = useParams();
@@ -55,7 +56,8 @@ export function SessionSummary() {
 
   const handleResumeSession = async () => {
     if (!session) return;
-    
+    markResumed(session.id);
+
     try {
       const { error } = await supabase
         .from('sessions')

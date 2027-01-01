@@ -11,10 +11,13 @@ import { EditSession } from './pages/EditSession';
 import { Session as SessionPage } from './pages/Session';
 import { SessionSummary } from './pages/SessionSummary';
 import { Navigation } from './components/Navigation';
+import { useAutoClose } from './lib/useAutoClose';
 
 function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const idleChecked = useAutoClose(session?.user.id);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -29,7 +32,7 @@ function App() {
     return () => subscription.unsubscribe();
   }, []);
 
-  if (loading) {
+  if (loading || !idleChecked) {
     return (
       <div className="flex h-full items-center justify-center">
         <div className="animate-spin h-8 w-8 border-t-2 border-b-2 border-amber-500 rounded-full"></div>

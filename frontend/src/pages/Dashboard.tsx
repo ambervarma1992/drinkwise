@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { SESSIONS_CLOSED } from '../lib/useAutoClose';
 import { useEntries } from '../lib/useEntries';
 import { buildWeeks } from '../lib/weekly';
 import { sessionStats } from '../lib/sessions';
@@ -38,6 +39,13 @@ export function Dashboard() {
   useEffect(() => {
     fetchActiveSession();
     fetchMonthlyStats();
+
+    const onClosed = () => {
+      setActiveSession(null);
+      fetchActiveSession();
+    };
+    window.addEventListener(SESSIONS_CLOSED, onClosed);
+    return () => window.removeEventListener(SESSIONS_CLOSED, onClosed);
   }, []);
 
   const fetchActiveSession = async () => {

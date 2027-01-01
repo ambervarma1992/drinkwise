@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { AddDrinkModal } from '../components/AddDrinkModal';
 import type { Session as SessionType, Drink } from '../lib/supabase';
+import { markResumed } from '../lib/autoClose';
 import { insertDrinks } from '../lib/insertDrinks';
 import { sessionStats } from '../lib/sessions';
 import { formatDuration, formatTimeElapsed } from '../lib/utils';
@@ -20,28 +21,6 @@ export function Session() {
     const interval = setInterval(loadSessionData, 1000);
     return () => clearInterval(interval);
   }, [id]);
-
-  // Auto-close session after 3 hours of inactivity
-  useEffect(() => {
-    if (!session?.is_active || drinks.length === 0) return;
-
-    const checkInactivity = () => {
-      const lastDrinkTime = new Date(drinks[drinks.length - 1].timestamp);
-      const now = new Date();
-      const timeSinceLastDrink = now.getTime() - lastDrinkTime.getTime();
-      const threeHoursInMs = 3 * 60 * 60 * 1000; // 3 hours in milliseconds
-
-      if (timeSinceLastDrink >= threeHoursInMs) {
-        console.log('Session auto-closed due to 3 hours of inactivity');
-        handleEndSession();
-      }
-    };
-
-    // Check every minute for inactivity
-    const inactivityInterval = setInterval(checkInactivity, 60000);
-    
-    return () => clearInterval(inactivityInterval);
-  }, [session, drinks, id]);
 
   async function loadSessionData() {
     if (!id) return;
@@ -151,6 +130,7 @@ export function Session() {
 
   async function handleResumeSession() {
     if (!id || !session) return;
+    markResumed(id);
 
     const { error } = await supabase
       .from('sessions')
